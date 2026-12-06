@@ -1,4 +1,3 @@
-
 import os
 import time
 from pathlib import Path
@@ -6,18 +5,12 @@ from pathlib import Path
 import requests
 import pandas as pd
 
-
-# CONFIGURACOES
-
 TOKEN = os.getenv("TMDB_TOKEN")
 BASE_URL = "https://api.themoviedb.org/3"
 IDIOMA = "pt-BR"
 REGIAO = "BR"
 
-# 500 e o limite maximo de paginas do TMDB.
-# Cada pagina normalmente retorna ate 20 titulos.
 LIMITE_PAGINAS = 500
-
 PASTA = Path(__file__).resolve().parent
 ARQUIVO_SAIDA = PASTA / "flixview_catalogo_completo.xlsx"
 
@@ -144,7 +137,6 @@ def buscar_detalhes(tipo, id_titulo):
             "append_to_response": anexos
         }
     )
-
 
 def extrair_titulo(tipo, item, detalhe, mapa_generos):
     """Monta uma linha de dados para o Excel."""
@@ -398,15 +390,12 @@ def main():
             "Configure a variavel de ambiente TMDB_TOKEN."
         )
 
-    # Primeiro, obtem os generos para filmes e series.
     generos_filmes = buscar_generos("movie")
     generos_series = buscar_generos("tv")
 
-    # Identifica a Netflix nos provedores de cada categoria.
     id_netflix_filmes = buscar_provedor("movie")
     id_netflix_series = buscar_provedor("tv")
 
-    # Busca os catalogos.
     itens_filmes, paginas_filmes = buscar_catalogo(
         "movie", id_netflix_filmes
     )
